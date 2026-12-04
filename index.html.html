@@ -25,7 +25,23 @@ td,th { border-bottom:1px solid #e2e8ef; padding:12px; }
 tbody tr:hover { background:#f6f9fa; }
 @media(max-width:600px) { header { padding:16px; } #role { width:100%; } main { padding:12px; } section,.card { padding:14px; } nav { padding:10px; } }
 @media print { body { background:white; } section,.card { box-shadow:none; } }
+/* Role selector visibility fix */
+header select,
+header select option,
+#role,
+#role option {
+    color: #123b43 !important;
+    background-color: #ffffff !important;
+    font-weight: 700;
+}
 
+header select {
+    border: 2px solid #a7d8d5;
+    border-radius: 12px;
+    padding: 12px 18px;
+    min-width: 180px;
+    cursor: pointer;
+}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#176b70"><link rel="apple-touch-icon" href="icon-192.png"></head><body><header><div><h1>EVENTORA</h1><div style="font-weight:600">Greektown Square &amp; Event Center</div><small>EVENT & VENUE MANAGEMENT · DEMO WORKSPACE</small><div id="brandlogo"></div></div><select id="role" aria-label="Preview role"><option>Management</option><option>Administrator</option><option>Employee</option><option>Client</option></select></header><nav id="nav"></nav><main id="main"></main><script>
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), uid=()=>crypto.randomUUID(), money=n=>Number(n||0).toLocaleString('en-US',{style:'currency',currency:'USD'}), today=()=>new Date().toLocaleDateString('en-CA');
 const template=[['Pre-event · Booking',30,'Signed contract|Deposit received|Calendar reservation|Capacity verified|Insurance and permits verified|Client contacts and rental hours confirmed'],['Pre-event · Client coordination',21,'Guest count|Theme and decorations|Approved floor plan|Menu and allergies|Accessibility needs|Event itinerary|Setup responsibilities'],['Pre-event · Vendors',14,'Catering confirmed|Entertainment confirmed|Photography confirmed|Florist and cake confirmed|Rentals confirmed|Vendor insurance checked|Arrival and loading instructions sent'],['Pre-event · Finance and staffing',7,'Final guest count|Invoice and payment obligations reviewed|Budget and BEO prepared|Staff scheduled|Security and parking arranged|Uniforms and assignments communicated'],['Pre-event · Inventory and facility',2,'Tables chairs and linens counted|Tableware and serving equipment checked|Food beverages and ice stocked|Cleaning and restroom supplies stocked|HVAC lighting and plumbing checked|Kitchen ballroom and parking inspected|Maintenance issues resolved'],['Pre-event · Safety and setup',1,'Occupancy and emergency exits verified|Fire protection and emergency lights checked|First aid and AED checked|Alcohol and food safety compliance verified|Trip hazards removed|Weather contingency reviewed|Tables and decorations installed|AV and Wi-Fi tested|Setup photographed'],['Pre-event · Final walkthrough',0,'Food temperatures and allergy meals checked|Bar and kitchen ready|Staff briefed and in position|Restrooms and entrance clean|Vendors ready|Timeline reviewed|Emergency exits clear|Manager final authorization'],['During event',0,'Welcome guests and monitor occupancy|Coordinate service timing|Monitor food temperatures and allergens|Monitor responsible alcohol service|Maintain restroom cleanliness|Coordinate entertainment and speeches|Handle incidents and client requests|Monitor overtime and additional charges'],['Post-event',-1,'Confirm guest and vendor departure|Inspect damages and photograph condition|Collect lost property|Clean kitchen ballroom and restrooms|Reconcile inventory and waste|Confirm staff hours|Reconcile vendor expenses and final invoice|Review deposit refund under contract|Record incident reports|Request client feedback|Close event and review profitability']];
